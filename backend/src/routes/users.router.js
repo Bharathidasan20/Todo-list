@@ -1,0 +1,50 @@
+const express = require('express');
+const router = express.Router();
+
+const userController = require('../controllers/users.controller')
+
+router.get('/', userController.getAllUsers);
+router.get('/:id', userController.getUserById);
+router.post('/', userController.createUser);
+router.put('/:id', userController.updateUser);
+router.delete('/:id', userController.deleteUser);
+router.post('/register', userController.registerUser);
+router.post('/login', userController.loginUser);
+router.post('/logout', userController.logoutUser);
+router.get('/profile', userController.getUserProfile);
+router.put('/profile', userController.updateUserProfile);
+router.post('/change-password', userController.changePassword);
+router.post('/forgot-password', userController.forgotPassword);
+router.post('/reset-password', userController.resetPassword);
+router.get('/me', userController.getCurrentUser);
+router.get('/search', userController.searchUsers);
+router.post('/upload-avatar', userController.uploadAvatar);
+router.get('/avatar/:id', userController.getAvatar);
+router.delete('/avatar/:id', userController.deleteAvatar);
+router.get('/stats', userController.getUserStats);
+router.get('/recent-activities', userController.getRecentActivities);
+router.post('/deactivate', userController.deactivateUser);
+router.post('/reactivate', userController.reactivateUser);
+router.delete('/delete-account', userController.deleteAccount);
+router.get('/notifications', userController.getUserNotifications);
+// router.post('/notifications/mark-read', userController.markNotificationsAsRead);
+// router.delete('/notifications/:id', userController.deleteNotification);
+// router.get('/sessions', userController.getUserSessions);
+// router.post('/sessions/logout', userController.logoutUserFromSession);
+// router.delete('/sessions/:id', userController.deleteUserSession);
+// router.get('/permissions', userController.getUserPermissions);
+// router.post('/permissions/grant', userController.grantUserPermission);
+// // router.post('/permissions/revoke', userController.revokeUserPermission);
+// router.get('/roles', userController.getUserRoles);
+// router.post('/roles/assign', userController.assignUserRole);
+// router.post('/roles/remove', userController.removeUserRole);
+// router.get('/activity-logs', userController.getUserActivityLogs);
+// router.get('/export', userController.exportUserData);
+// router.post('/import', userController.importUserData);
+// router.get('/analytics', userController.getUserAnalytics);
+// router.get('/reports', userController.getUserReports);
+// router.post('/reports/generate', userController.generateUserReport);
+// router.get('/settings', userController.getUserSettings);
+// router.post('/settings/update', userController.updateUserSettings);
+
+module.exports = router;
